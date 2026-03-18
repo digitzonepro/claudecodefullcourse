@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Mastery - Build Apps 10x Faster with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #ec4899;
+            --success: #10b981;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #1a1f3a 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideUp 0.6s ease-out 0.1s both;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        button, .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Content Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(52, 65, 85, 0.5);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Getting Section */
+        .getting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .getting-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .getting-card:hover {
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.95);
+            transform: translateY(-5px);
+        }
+
+        .getting-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .getting-card ul {
+            list-style: none;
+        }
+
+        .getting-card li {
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .getting-card li:before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .benefit-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .benefit-item ul {
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .benefit-item li {
+            padding: 0.3rem 0;
+            color: var(--text-muted);
+        }
+
+        .benefit-item li:before {
+            content: '→ ';
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Pricing Section */
+        .pricing-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--success);
+            margin: 1rem 0;
+        }
+
+        .price-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .bonus-list {
+            text-align: left;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .bonus-list h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .bonus-list ul {
+            list-style: none;
+        }
+
+        .bonus-list li {
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            color: var(--text-muted);
+        }
+
+        .bonus-list li:before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Total Value */
+        .value-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(99, 102, 241, 0.2));
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .value-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--success), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .faq-answer {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            display: none;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Guarantee Box */
+        .guarantee {
+            background: rgba(10, 185, 129, 0.1);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .guarantee h3 {
+            color: var(--success);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .guarantee p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Footer CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .final-cta h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .ps-section {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        .ps-section p {
+            margin: 0.5rem 0;
+            color: var(--text-muted);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(52, 65, 85, 0.5);
+        }
+
+        .video-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+            border: 2px solid var(--border);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .video-container iframe {
+                height: 300px;
+            }
+        }
+
+        .video-subtitle {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-group button {
+                width: 100%;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+
+    <!-- Digistore24 Promocode Script -->
+    <script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+    <script type="text/javascript">
+        digistorePromocode( { "product_id": 677288, "adjust_domain": true } );
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🚀 Claude Code Mastery</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Build Professional Apps <span class="gradient-text">10x Faster</span></h1>
+                <p style="font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--text);">With AI, Even if You've Never Coded Before</p>
+                <p>Master Claude Code + Get ALL My Skills, Templates, and Deployment Setups<br>Learn from someone who's built production systems and taught 2,000+ users</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="document.querySelector('.final-cta').scrollIntoView({behavior: 'smooth'})">Get Instant Access</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2>See What You'll Learn</h2>
+            <p class="section-subtitle">5+ Hours of Professional Video Training</p>
+            
+            <div class="video-container">
+                <iframe src="https://streamable.com/e/jvwvge" allowfullscreen></iframe>
+            </div>
+            
+            <p class="video-subtitle">Watch a preview of the complete course structure and content</p>
+        </section>
+
+        <!-- What You're Getting -->
+        <section>
+            <h2>What You're Getting</h2>
+            <p class="section-subtitle">Everything included in the Complete Mastery Bundle</p>
+
+            <div class="getting-grid">
+                <div class="getting-card">
+                    <h3>📚 Complete Video Course</h3>
+                    <ul>
+                        <li>5+ hours of HD video</li>
+                        <li>Step-by-step walkthroughs</li>
+                        <li>Real-world project examples</li>
+                        <li>Deployment demonstrations</li>
+                        <li>Lifetime access</li>
+                    </ul>
+                </div>
+
+                <div class="getting-card">
+                    <h3>⚡ All My Claude Skills (30+)</h3>
+                    <ul>
+                        <li>Email automation</li>
+                        <li>Data extraction</li>
+                        <li>Report generation</li>
+                        <li>Lead scraping</li>
+                        <li>Business automation</li>
+                    </ul>
+                </div>
+
+                <div class="getting-card">
+                    <h3>🌐 LeftClick's Website</h3>
+                    <ul>
+                        <li>Professional template</li>
+                        <li>Fully responsive</li>
+                        <li>Dark/light theme</li>
+                        <li>Ready to deploy</li>
+                        <li>Fully customizable</li>
+                    </ul>
+                </div>
+
+                <div class="getting-card">
+                    <h3>🚀 Modal & Deployment</h3>
+                    <ul>
+                        <li>Complete setup guide</li>
+                        <li>Example projects</li>
+                        <li>Netlify integration</li>
+                        <li>API templates</li>
+                        <li>Scaling configuration</li>
+                    </ul>
+                </div>
+
+                <div class="getting-card">
+                    <h3>🎨 Website Design Guide</h3>
+                    <ul>
+                        <li>Design principles</li>
+                        <li>Responsive design</li>
+                        <li>Color & typography</li>
+                        <li>Performance tips</li>
+                        <li>UX best practices</li>
+                    </ul>
+                </div>
+
+                <div class="getting-card">
+                    <h3>📖 Complete Documentation</h3>
+                    <ul>
+                        <li>Written guides</li>
+                        <li>Quick reference</li>
+                        <li>Troubleshooting</li>
+                        <li>50+ FAQ answers</li>
+                        <li>Resource compilation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section>
+            <h2>Who This Is Perfect For</h2>
+            <p class="section-subtitle">Choose your role to see specific benefits</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>For Developers</h3>
+                    <ul>
+                        <li>Build 10x faster</li>
+                        <li>Reduce debugging time</li>
+                        <li>Focus on architecture</li>
+                        <li>Learn cutting-edge AI</li>
+                        <li>Increase hourly rate</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-item">
+                    <h3>For Entrepreneurs</h3>
+                    <ul>
+                        <li>MVP in days, not months</li>
+                        <li>No hiring needed</li>
+                        <li>Rapid iteration</li>
+                        <li>Compete with larger teams</li>
+                        <li>Bootstrap your SaaS</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-item">
+                    <h3>For Freelancers</h3>
+                    <ul>
+                        <li>Higher project rates</li>
+                        <li>Faster delivery times</li>
+                        <li>More client capacity</li>
+                        <li>Better work-life balance</li>
+                        <li>Premium positioning</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-item">
+                    <h3>For Business Owners</h3>
+                    <ul>
+                        <li>Automate repetitive tasks</li>
+                        <li>Save development costs</li>
+                        <li>Get to market faster</li>
+                        <li>Handle tech in-house</li>
+                        <li>Scale without hiring</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section>
+            <h2>How This Compares</h2>
+            <p class="section-subtitle">Your options laid out clearly</p>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Time</th>
+                            <th>Cost</th>
+                            <th>Result</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Learning Alone</strong></td>
+                            <td>6-12 months</td>
+                            <td>$0 + your time</td>
+                            <td>Maybe works</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hiring a Developer</strong></td>
+                            <td>1-3 months</td>
+                            <td>$3,000-10,000</td>
+                            <td>Probably works</td>
+                            <td>None</td>
+                        </tr>
+                        <tr style="background: rgba(99, 102, 241, 0.1);">
+                            <td><strong>This Course ✓</strong></td>
+                            <td>1 week to learn</td>
+                            <td>$347 one-time</td>
+                            <td>Production-ready</td>
+                            <td>Community + email</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section>
+            <h2>COMPLETE MASTERY CLAUDE AI</h2>
+            <p class="section-subtitle">Everything you need to build like a pro</p>
+
+            <div class="pricing-card">
+                <h3>COMPLETE MASTERY CLAUDE AI</h3>
+                <div class="price">$86.5</div>
+                <p class="price-subtitle">One-time investment • Lifetime access</p>
+
+                <div class="bonus-list">
+                    <h4>📦 Includes:</h4>
+                    <ul>
+                        <li>5+ hour video course</li>
+                        <li>30+ production-ready skills</li>
+                        <li>Website templates</li>
+                        <li>Modal deployment setup</li>
+                        <li>All custom configurations</li>
+                        <li>Complete documentation</li>
+                        <li>Community access</li>
+                        <li>Email support</li>
+                        <li>Monthly updates forever</li>
+                    </ul>
+                </div>
+
+                <div class="value-box">
+                    <div class="value-label">Total Value:</div>
+                    <div class="total-value">$720</div>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Your price: 88% off</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guarantee -->
+        <section>
+            <div class="guarantee">
+                <h3>30-Day Money-Back Guarantee</h3>
+                <p>Try the entire course risk-free. If it doesn't deliver results, get 100% refund, no questions asked.<br><br><strong>Most people see benefits within days, not weeks.</strong></p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section>
+            <h2>What Our Students Say</h2>
+            <p class="section-subtitle">Real results from real users</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-item" style="border-left-color: var(--accent);">
+                    <p style="margin-bottom: 1rem; font-style: italic; color: var(--text);">"This course paid for itself on my first client project. Highly recommend."</p>
+                    <p style="color: var(--primary); font-weight: 600;">— Marcus, Freelance Developer</p>
+                </div>
+
+                <div class="benefit-item" style="border-left-color: var(--accent);">
+                    <p style="margin-bottom: 1rem; font-style: italic; color: var(--text);">"I went from 0 to deploying my first app in 2 weeks. This is incredible."</p>
+                    <p style="color: var(--primary); font-weight: 600;">— Jennifer, First-time Founder</p>
+                </div>
+
+                <div class="benefit-item" style="border-left-color: var(--accent);">
+                    <p style="margin-bottom: 1rem; font-style: italic; color: var(--text);">"The skills alone saved me 40 hours of work. Using them in every project now."</p>
+                    <p style="color: var(--primary); font-weight: 600;">— Carlos, CTO</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            <p class="section-subtitle">Your questions answered</p>
+
+            <div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">Do I need coding experience?</div>
+                    <div class="faq-answer">No. This course is designed for beginners. If you can use a computer, you can follow along.</div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">What if I get stuck?</div>
+                    <div class="faq-answer">Access the community forum, watch troubleshooting videos, or email for support. You're never alone.</div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">How long do I have access?</div>
+                    <div class="faq-answer">Forever. Lifetime access. You own it. Plus, all updates are free.</div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">Do I need the Pro plan?</div>
+                    <div class="faq-answer">Yes, Claude Code requires the Pro subscription (~$17/month), but that's separate from this course.</div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">Can I build production apps with this?</div>
+                    <div class="faq-answer">Yes. The course covers security, deployment, and scaling for production.</div>
+                </div>
+
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">Is this for Mac and Windows?</div>
+                    <div class="faq-answer">Yes. Both are covered in detail with step-by-step instructions.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <h2>Ready to Build 10x Faster?</h2>
+            <p>Join 2,000+ developers, entrepreneurs, and business owners who've transformed their productivity with Claude Code.</p>
+            <p>Your first app is just one course away.</p>
+        <a href="https://www.checkout-ds24.com/product/677288"
+           class="btn btn-primary"
+           style="display:inline-block; padding:16px 36px; background:linear-gradient(135deg,#6366f1,#4f46e5); color:white; border-radius:10px; font-weight:700; font-size:1.15rem; text-decoration:none; box-shadow:0 8px 24px rgba(99,102,241,0.4); transition:all 0.3s;"
+           onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 32px rgba(99,102,241,0.5)'"
+           onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(99,102,241,0.4)'">
+          🚀 Get Instant Access — $86.50
+        </a>
+            <p style="font-size: 0.9rem; margin-top: 1.5rem;">✓ Lifetime access • ✓ All updates free • ✓ 30-day money-back guarantee</p>
+        </section>
+
+        <!-- P.S. Section -->
+        <section class="ps-section">
+            <p><strong>P.S.</strong> — Don't wait for perfect timing. People who learn Claude Code now will have a massive advantage in 6 months. Your future self will thank you.</p>
+            <p><strong>P.P.S.</strong> — Not sure? Try it risk-free. Full refund if you're not happy. You have nothing to lose.</p>
+            <p><strong>P.P.P.S.</strong> — 2,000+ students have already taken action. Join them.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Claude Code Mastery. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Build faster with AI. Master Claude Code.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
